@@ -53,10 +53,19 @@ node_data = {
     }
   }
 # Network configuration, which is applied to all nodes
-network            = "192.168.10.0/24"
-network_gateway    = "192.168.10.1"
-domain_name_server = "192.168.10.1"
-vlan_tag           = 10 # Optional: if you don't specify it no Vlan tag is set for the virtual machines
+network               = "192.168.10.0/24"
+network_gateway       = "192.168.10.1"
+domain_name_server    = "192.168.10.1"
+proxmox_network_bridge = "vmbr0"
+vlan_tag              = 10 # Optional: if you don't specify it no Vlan tag is set for the virtual machines
+
+# VM resources (optional, these are the defaults)
+# controlplane_memory    = 8192
+# controlplane_cores     = 2
+# controlplane_disk_size = "50G"
+# worker_memory          = 16384
+# worker_cores           = 2
+# worker_disk_size       = "50G"
 
 # Config patches
 talos_machine_config_patch_controlplane = <<-EOT
