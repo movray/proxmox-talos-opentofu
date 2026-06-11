@@ -36,21 +36,9 @@ variable "argocd_helm_values" {
   }))
   default = [
     {
-      name  = "global.domain"
-      value = "argocd.local"
-    },
-    {
       # See: https://argo-cd.readthedocs.io/en/stable/operator-manual/tls/#configuring-tls-for-argocd-server
       name  = "configs.params.server\\.insecure"
       value = "true"
-    },
-    {
-      name  = "server.ingress.enabled"
-      value = "true"
-    },
-    {
-      name  = "server.ingress.ingressClassName"
-      value = "cilium"
     },
   ]
 }
@@ -59,6 +47,18 @@ variable "argocd_helm_yaml_values" {
   description = "Additional raw YAML Helm values for installing the ArgoCD Helm chart, use for multiline values"
   type        = list(string)
   default     = []
+}
+
+variable "install_argocd_http_route" {
+  description = "Flag for installing a Gateway API Gateway and HTTPRoute for ArgoCD instead of an Ingress"
+  type        = bool
+  default     = false
+}
+
+variable "argocd_domain" {
+  description = "Domain for ArgoCD, used for the HTTPRoute hostname and ArgoCD's global.domain Helm value"
+  type        = string
+  default     = "argocd.local"
 }
 
 # See: https://argo-cd.readthedocs.io/en/latest/operator-manual/cluster-bootstrapping/#app-of-apps-pattern

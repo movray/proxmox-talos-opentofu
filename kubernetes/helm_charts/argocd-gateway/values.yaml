@@ -1,0 +1,3 @@
+hostname: argocd.local
+argocdServiceName: argo-cd-argocd-server
+argocdServicePort: 80

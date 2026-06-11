@@ -6,8 +6,31 @@ resource "helm_release" "argocd" {
   repository = "https://argoproj.github.io/argo-helm"
   namespace  = kubernetes_namespace_v1.argocd.id
   timeout    = 120
-  set    = var.argocd_helm_values
+  set = concat(
+    [
+      {
+        name  = "global.domain"
+        value = var.argocd_domain
+      },
+    ],
+    var.argocd_helm_values
+  )
   values = var.argocd_helm_yaml_values
+}
+
+resource "helm_release" "argocd_gateway" {
+  count      = var.install_argocd_http_route ? 1 : 0
+  depends_on = [helm_release.argocd]
+  name       = "argocd-gateway"
+  chart      = "${path.module}/helm_charts/argocd-gateway"
+  namespace  = kubernetes_namespace_v1.argocd.id
+  timeout    = 60
+  set = [
+    {
+      name  = "hostname"
+      value = var.argocd_domain
+    },
+  ]
 }
 
 resource "helm_release" "cilium_lb_config" {
