@@ -12,13 +12,13 @@ terraform {
 }
 
 provider "kubernetes" {
-  config_path    = var.kubernetes_config_path
-  config_context = var.Kubernetes_config_context
+  config_path    = var.kubernetes_config_path != "" ? var.kubernetes_config_path : null
+  config_context = var.Kubernetes_config_context != "" ? var.Kubernetes_config_context : null
 }
 
 provider "helm" {
   kubernetes = {
-    config_path    = var.kubernetes_config_path
-    config_context = var.Kubernetes_config_context
+    config_path    = var.kubernetes_config_path != "" ? var.kubernetes_config_path : null
+    config_context = var.Kubernetes_config_context != "" ? var.Kubernetes_config_context : null
   }
 }

@@ -96,6 +96,18 @@ from. All options can be configured using variables in `configuration.auto.tfvar
 These are two use cases I envision here. Please regard them as examples. Of course, you can combine the variables to
 any other setup which suits your needs.
 
+#### Kubeconfig
+By default the Kubernetes and Helm providers use the `$KUBECONFIG` environment variable and the current active
+context — no extra configuration needed. This works out of the box with tools like
+[kubie](https://github.com/sbstp/kubie) or any shell that sets `$KUBECONFIG`.
+
+If you want to point to a specific file and context explicitly, set these optional variables in
+`configuration.auto.tfvars`:
+```hcl
+kubernetes_config_path    = "~/.kube/config"
+Kubernetes_config_context = "admin@yourclustername"
+```
+
 #### Quick start
 Create a `configuration.auto.tfvars` like so and edit it to your liking:
 ```shell

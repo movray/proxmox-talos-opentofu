@@ -1,6 +1,6 @@
-# Kubernetes
-kubernetes_config_path    = "~/.kube/config"
-Kubernetes_config_context = "admin@yourclustername"
+# Kubernetes (optional: leave unset to use $KUBECONFIG and current context)
+# kubernetes_config_path    = "~/.kube/config"
+# Kubernetes_config_context = "admin@yourclustername"
 
 # Cilium Load Balancer
 install_cilium_lb_config            = true
