@@ -12,6 +12,11 @@ resource "helm_release" "argocd" {
         name  = "global.domain"
         value = var.argocd_domain
       },
+      {
+        # See: https://argo-cd.readthedocs.io/en/stable/operator-manual/tls/#configuring-tls-for-argocd-server
+        name  = "configs.params.server\\.insecure"
+        value = "true"
+      },
     ],
     var.argocd_helm_values
   )

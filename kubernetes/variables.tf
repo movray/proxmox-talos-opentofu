@@ -34,13 +34,7 @@ variable "argocd_helm_values" {
     name  = string
     value = string
   }))
-  default = [
-    {
-      # See: https://argo-cd.readthedocs.io/en/stable/operator-manual/tls/#configuring-tls-for-argocd-server
-      name  = "configs.params.server\\.insecure"
-      value = "true"
-    },
-  ]
+  default = []
 }
 
 variable "argocd_helm_yaml_values" {
