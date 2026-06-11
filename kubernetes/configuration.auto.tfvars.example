@@ -8,26 +8,23 @@ cilium_load_balancer_ip_range_start = "192.168.10.95"
 cilium_load_balancer_ip_range_stop = "192.168.10.99"
 
 # ArgoCD
-argocd_helm_values = [
-    {
-      name  = "global.domain"
-      value = "argocd.local"
-    },
-    {
-      # See: https://argo-cd.readthedocs.io/en/stable/operator-manual/tls/#configuring-tls-for-argocd-server
-      name  = "configs.params.server\\.insecure"
-      value = "true"
-    },
-    {
-      name  = "server.ingress.enabled"
-      value = "true"
-    },
-    {
-      name  = "server.ingress.ingressClassName"
-      value = "cilium"
-    },
-]
+argocd_domain           = "argocd.local"
 argocd_helm_yaml_values = []
+
+# Option A: Gateway API HTTPRoute (recommended)
+install_argocd_http_route = true
+
+# Option B: classic Ingress (add to argocd_helm_values to enable)
+# argocd_helm_values = [
+#   {
+#     name  = "server.ingress.enabled"
+#     value = "true"
+#   },
+#   {
+#     name  = "server.ingress.ingressClassName"
+#     value = "cilium"
+#   },
+# ]
 
 ## App of Apps
 install_argocd_app_of_apps                 = false

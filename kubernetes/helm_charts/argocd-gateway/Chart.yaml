@@ -1,0 +1,6 @@
+apiVersion: v2
+name: argocd-gateway
+description: Helm chart for installing Gateway API resources for ArgoCD
+type: application
+version: 0.1.0
+appVersion: "1.0"

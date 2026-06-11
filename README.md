@@ -76,17 +76,19 @@ state.
 ### Kubernetes
 Secondly, you can provision the resources inside the Kubernetes cluster. You have a couple of options to choose 
 from. All options can be configured using variables in `configuration.auto.tfvars`:
-1. **Quick start**: installs Cilium LB config, ArgoCD, Ingress without TLS (default settings) with OpenTofu. [ArgoCD](https://argoproj.github.io/cd/) is
+1. **Quick start**: installs Cilium LB config, ArgoCD with Gateway API HTTPRoute (default settings) with OpenTofu. [ArgoCD](https://argoproj.github.io/cd/) is
    available on http://argocd.local.
    * install_cilium_lb_config = true
-   * argocd_helm_values: [see defaults in variables.tf](kubernetes/variables.tf)
+   * argocd_domain = "argocd.local"
+   * install_argocd_http_route = true
    * install_argocd_app_of_apps = false
    * install_argocd_app_of_apps_git_repo_secret = false
-2. **GitOps using your own repository**: installs ArgoCD, no Cilium LB config, no Ingress and the Kubernetes resources in
+2. **GitOps using your own repository**: installs ArgoCD, no Cilium LB config, no HTTPRoute and the Kubernetes resources in
    the repository you specify in `argocd_app_of_apps_source`. Credentials for a private repository can be configured
    and installed with OpenTofu using `install_argocd_app_of_apps_git_repo_secret` and the related variables:
    * install_cilium_lb_config = false
-   * argocd_helm_values/argocd_helm_yaml_values: add your Helm values and override defaults, for instance keep server insecure and switch off ingress
+   * install_argocd_http_route = false
+   * argocd_helm_values/argocd_helm_yaml_values: add your Helm values and override defaults
    * install_argocd_app_of_apps = true
    * argocd_app_of_apps_source = YOUR SOURCE SETTINGS
    * install_argocd_app_of_apps_git_repo_secret = true
@@ -111,6 +113,26 @@ Alternatively, point to a specific file and context explicitly via `configuratio
 ```hcl
 kubernetes_config_path    = "~/.kube/config"
 Kubernetes_config_context = "admin@yourclustername"
+```
+
+#### ArgoCD routing: HTTPRoute vs Ingress
+By default ArgoCD is exposed via a [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` using Cilium as the
+gateway controller. Set `install_argocd_http_route = true` and `argocd_domain` to your desired hostname.
+
+If you prefer a classic Kubernetes `Ingress`, set `install_argocd_http_route = false` and add the ingress values
+to `argocd_helm_values`:
+```hcl
+install_argocd_http_route = false
+argocd_helm_values = [
+  {
+    name  = "server.ingress.enabled"
+    value = "true"
+  },
+  {
+    name  = "server.ingress.ingressClassName"
+    value = "cilium"
+  },
+]
 ```
 
 #### Quick start
