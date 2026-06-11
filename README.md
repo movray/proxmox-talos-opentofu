@@ -97,12 +97,17 @@ These are two use cases I envision here. Please regard them as examples. Of cour
 any other setup which suits your needs.
 
 #### Kubeconfig
-By default the Kubernetes and Helm providers use the `$KUBECONFIG` environment variable and the current active
-context — no extra configuration needed. This works out of the box with tools like
-[kubie](https://github.com/sbstp/kubie) or any shell that sets `$KUBECONFIG`.
+By default the Kubernetes and Helm providers use `~/.kube/config`. If that file exists with the correct context,
+no extra configuration is needed.
 
-If you want to point to a specific file and context explicitly, set these optional variables in
-`configuration.auto.tfvars`:
+If you manage contexts with [kubie](https://github.com/sbstp/kubie) or any tool that sets `$KUBECONFIG` to a
+separate file instead of `~/.kube/config`, prefix your tofu commands with `KUBE_CONFIG_PATH`:
+```shell
+$ KUBE_CONFIG_PATH=$KUBECONFIG tofu plan
+$ KUBE_CONFIG_PATH=$KUBECONFIG tofu apply
+```
+
+Alternatively, point to a specific file and context explicitly via `configuration.auto.tfvars`:
 ```hcl
 kubernetes_config_path    = "~/.kube/config"
 Kubernetes_config_context = "admin@yourclustername"
