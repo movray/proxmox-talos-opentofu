@@ -96,6 +96,23 @@ from. All options can be configured using variables in `configuration.auto.tfvar
 These are two use cases I envision here. Please regard them as examples. Of course, you can combine the variables to
 any other setup which suits your needs.
 
+#### Kubeconfig
+By default the Kubernetes and Helm providers use `~/.kube/config`. If that file exists with the correct context,
+no extra configuration is needed.
+
+If you manage contexts with [kubie](https://github.com/sbstp/kubie) or any tool that sets `$KUBECONFIG` to a
+separate file instead of `~/.kube/config`, prefix your tofu commands with `KUBE_CONFIG_PATH`:
+```shell
+$ KUBE_CONFIG_PATH=$KUBECONFIG tofu plan
+$ KUBE_CONFIG_PATH=$KUBECONFIG tofu apply
+```
+
+Alternatively, point to a specific file and context explicitly via `configuration.auto.tfvars`:
+```hcl
+kubernetes_config_path    = "~/.kube/config"
+Kubernetes_config_context = "admin@yourclustername"
+```
+
 #### Quick start
 Create a `configuration.auto.tfvars` like so and edit it to your liking:
 ```shell
@@ -130,7 +147,6 @@ For doing a **GitOps quick start** you can fork this repository and point the `a
 
 ## Roadmap
 Proxmox part:
-* make node resources configurable (CPU, memory, etc.)
 * make version upgrades possible for Kubernetes Nodes with OpenTofu
 
 GitOps part:

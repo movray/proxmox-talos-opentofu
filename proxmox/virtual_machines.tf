@@ -6,12 +6,12 @@ resource "proxmox_vm_qemu" "kubernetes_control_plane" {
   target_node = var.proxmox_target_node
   agent       = 1
   vm_state    = "running"
-  memory      = 8192
+  memory      = var.controlplane_memory
   boot        = "order=virtio0;ide2"
   nameserver  = var.domain_name_server
 
   cpu {
-    cores = 2
+    cores = var.controlplane_cores
   }
 
   vga {
@@ -34,20 +34,20 @@ resource "proxmox_vm_qemu" "kubernetes_control_plane" {
     slot    = "virtio0"
     type    = "disk"
     storage = var.proxmox_storage_device
-    size    = "50G"
+    size    = var.controlplane_disk_size
     discard = true
   }
 
   network {
     id     = 0
     model  = "virtio"
-    bridge = "vmbr0"
+    bridge = var.proxmox_network_bridge
     tag    = var.vlan_tag
   }
 
   # Cloud init setup
   os_type   = "cloud-init"
-  ipconfig0 = "ip=${each.key}/24,gw=${var.network_gateway}"
+  ipconfig0 = "ip=${each.key}/${split("/", var.network)[1]},gw=${var.network_gateway}"
 }
 
 
@@ -59,12 +59,12 @@ resource "proxmox_vm_qemu" "kubernetes_worker" {
   target_node = var.proxmox_target_node
   agent       = 1
   vm_state    = "running"
-  memory      = 16384
+  memory      = var.worker_memory
   boot        = "order=virtio0;ide2"
   nameserver  = var.domain_name_server
 
   cpu {
-    cores = 2
+    cores = var.worker_cores
   }
 
   vga {
@@ -87,18 +87,18 @@ resource "proxmox_vm_qemu" "kubernetes_worker" {
     slot    = "virtio0"
     type    = "disk"
     storage = var.proxmox_storage_device
-    size    = "50G"
+    size    = var.worker_disk_size
     discard = true
   }
 
   network {
     id     = 0
     model  = "virtio"
-    bridge = "vmbr0"
+    bridge = var.proxmox_network_bridge
     tag    = var.vlan_tag
   }
 
   # Cloud init setup
   os_type   = "cloud-init"
-  ipconfig0 = "ip=${each.key}/24,gw=${var.network_gateway}"
+  ipconfig0 = "ip=${each.key}/${split("/", var.network)[1]},gw=${var.network_gateway}"
 }

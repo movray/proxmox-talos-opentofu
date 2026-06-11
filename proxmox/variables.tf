@@ -108,6 +108,48 @@ variable "vlan_tag" {
   default     = 0
 }
 
+variable "proxmox_network_bridge" {
+  description = "Network bridge for all nodes"
+  type        = string
+  default     = "vmbr0"
+}
+
+variable "controlplane_memory" {
+  description = "Memory in MB for control plane VMs"
+  type        = number
+  default     = 8192
+}
+
+variable "controlplane_cores" {
+  description = "Number of CPU cores for control plane VMs"
+  type        = number
+  default     = 2
+}
+
+variable "controlplane_disk_size" {
+  description = "Disk size for control plane VMs"
+  type        = string
+  default     = "50G"
+}
+
+variable "worker_memory" {
+  description = "Memory in MB for worker VMs"
+  type        = number
+  default     = 16384
+}
+
+variable "worker_cores" {
+  description = "Number of CPU cores for worker VMs"
+  type        = number
+  default     = 2
+}
+
+variable "worker_disk_size" {
+  description = "Disk size for worker VMs"
+  type        = string
+  default     = "50G"
+}
+
 variable "talos_machine_config_patch_controlplane" {
   description = "Configuration patch which will be applied to all controlplane nodes"
   type        = string

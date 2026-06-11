@@ -1,13 +1,15 @@
 variable "kubernetes_config_path" {
-  description = "Path to kubeconfig for this cluster"
+  description = "Path to kubeconfig for this cluster, leave empty to use $KUBECONFIG"
   type        = string
   sensitive   = true
+  default     = ""
 }
 
 variable "Kubernetes_config_context" {
-  description = "Name of the Kubernetes context in kubeconfig"
+  description = "Name of the Kubernetes context in kubeconfig, leave empty to use current context"
   type        = string
   sensitive   = true
+  default     = ""
 }
 
 variable "install_cilium_lb_config" {
